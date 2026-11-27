@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elvin | Pre-Law Student</title>
+  <meta name="description" content="Elvin is a Criminal Justice student at Oakland University preparing for law school.">
+  <style>
+/* ===== Colors and basics (change colors here) ===== */
+:root {
+  --navy: #14284b;
+  --navy-dark: #0d1b33;
+  --navy-light: #e9eef6;
+  --white: #ffffff;
+  --text: #1f2933;
+  --muted: #5a6575;
+  --border: #d9e0ea;
+  --max-width: 1000px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--white);
+}
+
+a { color: var(--navy); }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 780px; }
+.center { text-align: center; }
+
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+h2 { font-size: 2rem; margin-bottom: 24px; }
+h3 { font-size: 1.2rem; margin: 20px 0 6px; }
+p + p { margin-top: 10px; }
+
+/* ===== Header and navigation ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navy);
+  transition: box-shadow 0.2s;
+}
+.site-header.scrolled { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+
+.logo { color: var(--white); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+
+.nav-links { list-style: none; display: flex; gap: 28px; }
+.nav-links a { color: var(--white); text-decoration: none; font-weight: 500; opacity: 0.85; }
+.nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+
+.nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; transition: 0.2s; }
+
+/* ===== Hero (Home) ===== */
+.hero {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: var(--white);
+  padding: 110px 0 120px;
+}
+.hero h1 { color: var(--white); font-size: 3rem; margin-bottom: 12px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; opacity: 0.75; margin-bottom: 8px; }
+.tagline { font-size: 1.35rem; font-weight: 500; max-width: 640px; }
+.hero-text { margin-top: 16px; max-width: 600px; opacity: 0.85; }
+.hero-buttons { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--white);
+  transition: background 0.2s, color 0.2s;
+}
+.btn-light { background: var(--white); color: var(--navy); }
+.btn-light:hover { background: var(--navy-light); }
+.btn-outline { color: var(--white); background: transparent; }
+.btn-outline:hover { background: var(--white); color: var(--navy); }
+
+/* ===== Sections ===== */
+.section { padding: 80px 0; }
+.section-alt { background: var(--navy-light); }
+.section-dark { background: var(--navy); color: var(--white); }
+.section-dark h2 { color: var(--white); }
+
+/* ===== Cards ===== */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card h3 { margin-top: 0; }
+.card ul { padding-left: 20px; margin-top: 10px; }
+.card li { margin-bottom: 6px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.date { color: var(--muted); font-size: 0.95rem; }
+.org { color: var(--muted); font-weight: 600; }
+.note { font-size: 0.9rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.grid .card { margin-bottom: 0; }
+
+/* ===== Contact ===== */
+.contact-links { margin: 28px 0 16px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.small { font-size: 0.95rem; opacity: 0.8; }
+
+/* ===== Footer ===== */
+.site-footer { background: var(--navy-dark); color: var(--white); padding: 22px 0; font-size: 0.9rem; }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.site-footer a { color: var(--white); opacity: 0.8; text-decoration: none; }
+.site-footer a:hover { opacity: 1; }
+
+/* ===== Phones and small screens ===== */
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--navy);
+    padding: 8px 0 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px 20px; }
+
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .hero { padding: 70px 0 80px; }
+  .hero h1 { font-size: 2.3rem; }
+  .tagline { font-size: 1.15rem; }
+  h2 { font-size: 1.65rem; }
+  .section { padding: 56px 0; }
+  .btn { width: 100%; text-align: center; }
+  .site-footer .container { flex-direction: column; text-align: center; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#home" class="logo">Elvin</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. Home ===== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="eyebrow">Pre-Law Student</p>
+        <h1>Hi, I'm Elvin.</h1>
+        <p class="tagline">
+          Criminal Justice student at Oakland University, working in local government
+          and preparing for law school.
+        </p>
+        <p class="hero-text">
+          I'm interested in how laws and public offices work for everyday people.
+          This site shares a little about my background, my experience, and my goals.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-light">Get in touch</a>
+          <a href="#about" class="btn btn-outline">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. About ===== -->
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About Me</h2>
+
+        <h3>Background</h3>
+        <p>
+          I'm a Criminal Justice student at Oakland University in Michigan, and I expect
+          to graduate in May 2027. I'm bilingual and proud of my Albanian American roots.
+          [Add a sentence about where you grew up or what got you interested in criminal justice.]
+        </p>
+
+        <h3>Goals</h3>
+        <p>
+          After I graduate, I plan to go to law school. [Add the kind of law you're
+          interested in, for example criminal law, immigration law, or public service.]
+        </p>
+
+        <h3>Why Law School</h3>
+        <p>
+          I want to help people understand and work through the legal system. Working in
+          county government has shown me how much clear, fair processes matter to the
+          public. [Add a personal reason or a moment that made you choose law.]
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 3. Experience ===== -->
+    <section id="experience" class="section section-alt">
+      <div class="container narrow">
+        <h2>Experience</h2>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Intern</h3>
+            <span class="date">[Start Month Year] – Present</span>
+          </div>
+          <p class="org">Macomb County Government — County Clerk's Office and Elections Department</p>
+          <ul>
+            <li>Help members of the public with questions and direct them to the right office.</li>
+            <li>Support staff with day-to-day office tasks and paperwork.</li>
+            <li>Assist with general election preparation and public-facing activities.</li>
+            <li>Learn how county offices keep public records and run elections.</li>
+          </ul>
+          <p class="note">[Edit these points to match your role. Keep them general and public.]</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>[Job Title]</h3>
+            <span class="date">[Start] – [End]</span>
+          </div>
+          <p class="org">[Employer Name], [City, State]</p>
+          <ul>
+            <li>[What you did, in one short sentence.]</li>
+            <li>[A skill you used or learned, like customer service or teamwork.]</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. Education and Activities ===== -->
+    <section id="education" class="section">
+      <div class="container narrow">
+        <h2>Education and Activities</h2>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Oakland University</h3>
+            <p class="org">Bachelor's Degree in Criminal Justice</p>
+            <p>Expected graduation: May 2027</p>
+            <p>[Optional: minor, GPA, Dean's List, or relevant courses.]</p>
+          </article>
+
+          <article class="card">
+            <h3>Albanian American Student Organization</h3>
+            <p class="org">Member</p>
+            <p>
+              I take part in events that celebrate Albanian culture and build community
+              on campus. [Add any role or event you helped with.]
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Skills</h3>
+            <ul>
+              <li>Bilingual: English and [Second Language]</li>
+              <li>Public service and customer service</li>
+              <li>Writing and research</li>
+              <li>[Add another skill]</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Contact ===== -->
+    <section id="contact" class="section section-dark">
+      <div class="container narrow center">
+        <h2>Contact</h2>
+        <p>I'm happy to connect about law school, internships, or opportunities.</p>
+        <div class="contact-links">
+          <a href="mailto:your.email@example.com" class="btn btn-light">Email Me</a>
+          <a href="https://www.linkedin.com/in/your-profile" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="small">your.email@example.com</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Elvin. All rights reserved.</p>
+      <a href="#home" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+// Mobile menu: open and close
+const toggle = document.querySelector(".nav-toggle");
+const links = document.querySelector(".nav-links");
+
+toggle.addEventListener("click", () => {
+  const isOpen = links.classList.toggle("open");
+  toggle.classList.toggle("open", isOpen);
+  toggle.setAttribute("aria-expanded", isOpen);
+});
+
+// Close the menu after tapping a link
+links.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    links.classList.remove("open");
+    toggle.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Add a shadow to the header when scrolling
+const header = document.querySelector(".site-header");
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 10);
+});
+
+// Highlight the menu link for the section on screen
+const sections = document.querySelectorAll("main section[id]");
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        links.querySelectorAll("a").forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      }
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px" }
+);
+sections.forEach((section) => observer.observe(section));
+
+// Keep the footer year current
+document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
